@@ -13,6 +13,8 @@ export default function RegisterPage() {
     const [successMsg, setSuccessMsg] = useState('');
 
     const [formData, setFormData] = useState({
+        firstName: '',
+        lastName: '',
         username: '',
         email: '',
         password: '',
@@ -29,7 +31,7 @@ export default function RegisterPage() {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        if (!formData.username || !formData.email || !formData.password || !formData.confirmPassword) {
+        if (!formData.firstName || !formData.lastName || !formData.username || !formData.email || !formData.password || !formData.confirmPassword) {
             setError("Vui lòng nhập đầy đủ thông tin!");
             return;
         }
@@ -51,6 +53,8 @@ export default function RegisterPage() {
 
         try {
             const payload = {
+                firstName: formData.firstName,
+                lastName: formData.lastName,
                 username: formData.username,
                 email: formData.email,
                 password: formData.password
@@ -110,6 +114,47 @@ export default function RegisterPage() {
                     </div>
 
                     <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+                        <div className="flex gap-4">
+                            <TextField
+                                fullWidth
+                                placeholder="Tên (First Name)"
+                                name="firstName"
+                                value={formData.firstName}
+                                onChange={handleChange}
+                                variant="outlined"
+                                size="medium"
+                                required
+                                sx={{
+                                    '& .MuiOutlinedInput-root': {
+                                        borderRadius: '12px',
+                                        backgroundColor: '#f8fafc',
+                                        '& fieldset': { borderColor: '#e2e8f0' },
+                                        '&:hover fieldset': { borderColor: '#cbd5e1' },
+                                        '&.Mui-focused fieldset': { borderColor: '#3b82f6' },
+                                    }
+                                }}
+                            />
+                            <TextField
+                                fullWidth
+                                placeholder="Họ (Last Name)"
+                                name="lastName"
+                                value={formData.lastName}
+                                onChange={handleChange}
+                                variant="outlined"
+                                size="medium"
+                                required
+                                sx={{
+                                    '& .MuiOutlinedInput-root': {
+                                        borderRadius: '12px',
+                                        backgroundColor: '#f8fafc',
+                                        '& fieldset': { borderColor: '#e2e8f0' },
+                                        '&:hover fieldset': { borderColor: '#cbd5e1' },
+                                        '&.Mui-focused fieldset': { borderColor: '#3b82f6' },
+                                    }
+                                }}
+                            />
+                        </div>
+
                         <TextField
                             fullWidth
                             placeholder="Username"

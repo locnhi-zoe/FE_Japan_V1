@@ -18,7 +18,7 @@ export default function LearnerHomePage() {
     }, []);
 
     return (
-        <div className="w-full bg-[#fafafa]">
+        <div className="w-full" style={{ backgroundImage: 'linear-gradient(to right bottom, oklch(0.932 0.032 255.585) 0%, oklch(0.946 0.033 307.174) 100%)' }}>
             {/* Top Header Section */}
             <section className="bg-white border-b border-gray-200 py-12 px-6">
                 <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">

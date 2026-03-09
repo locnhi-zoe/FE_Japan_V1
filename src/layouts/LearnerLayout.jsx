@@ -1,9 +1,26 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
 
-export default function LearnerLayout() {
+export default function LearnerLayout({ children }) {
     const navigate = useNavigate();
     const [menuOpen, setMenuOpen] = useState(false);
+    const [username, setUsername] = useState('Học viên');
+    const [avatarLetters, setAvatarLetters] = useState('HV');
+
+    useEffect(() => {
+        const userStr = localStorage.getItem("user");
+        if (userStr) {
+            try {
+                const userObj = JSON.parse(userStr);
+                if (userObj.username) {
+                    setUsername(userObj.username);
+                    setAvatarLetters(userObj.username.substring(0, 2).toUpperCase());
+                }
+            } catch (e) {
+                // ignore
+            }
+        }
+    }, []);
 
     const handleLogout = () => {
         sessionStorage.removeItem('learnerToken');
@@ -55,9 +72,9 @@ export default function LearnerLayout() {
                             className="flex items-center gap-3 cursor-pointer hover:bg-gray-50 px-3 py-1.5 rounded-md transition-colors border border-transparent hover:border-gray-200"
                             onClick={() => setMenuOpen(!menuOpen)}
                         >
-                            <span className="text-sm font-medium text-gray-700 hidden sm:block">Học viên</span>
+                            <span className="text-sm font-medium text-gray-700 hidden sm:block">{username}</span>
                             <div className="w-8 h-8 rounded-full bg-gray-200 flex flex-col items-center justify-center overflow-hidden border border-gray-300">
-                                <span className="text-gray-500 font-bold text-xs uppercase">HV</span>
+                                <span className="text-gray-500 font-bold text-xs uppercase">{avatarLetters}</span>
                             </div>
                         </div>
 
@@ -86,7 +103,7 @@ export default function LearnerLayout() {
 
             {/* Main Outlet specific to Learner views */}
             <main className="flex-1 w-full relative">
-                <Outlet />
+                {children || <Outlet />}
             </main>
 
             {/* Simple Minimal Footer appended here to be universally visible in layout */}
