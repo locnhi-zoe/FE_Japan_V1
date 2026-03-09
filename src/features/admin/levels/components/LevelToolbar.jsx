@@ -17,16 +17,16 @@ export default function LevelToolbar({ onSearch, onFilter, onRefresh }) {
                                 <Search sx={{ color: '#64748b' }} />
                             </InputAdornment>
                         ),
-                        sx: { borderRadius: '999px', backgroundColor: '#f8fafc', '& fieldset': { borderColor: '#e5e7eb', borderRadius: '999px' } }
+                        sx: { borderRadius: '999px', backgroundColor: '#f0f4f8', '& fieldset': { border: 'none' } }
                     }}
                 />
 
-                <FormControl size="small" sx={{ minWidth: 140, backgroundColor: '#f8fafc', borderRadius: '999px' }}>
+                <FormControl size="small" sx={{ minWidth: 140, backgroundColor: '#f0f4f8', borderRadius: '999px' }}>
                     <Select
                         displayEmpty
                         defaultValue=""
                         onChange={(e) => onFilter && onFilter(e.target.value)}
-                        sx={{ borderRadius: '999px', '& fieldset': { borderColor: '#e5e7eb', borderRadius: '999px' } }}
+                        sx={{ borderRadius: '999px', '& fieldset': { border: 'none' } }}
                         IconComponent={FilterList}
                     >
                         <MenuItem value=""><em>Tất cả trạng thái</em></MenuItem>
@@ -38,7 +38,7 @@ export default function LevelToolbar({ onSearch, onFilter, onRefresh }) {
 
             <div className="flex shrink-0">
                 <Tooltip title="Refresh">
-                    <IconButton onClick={onRefresh} sx={{ bgcolor: '#f8fafc', border: '1px solid #e5e7eb', borderRadius: '999px' }}>
+                    <IconButton onClick={onRefresh} sx={{ bgcolor: '#f0f4f8', borderRadius: '999px', '&:hover': { bgcolor: '#e2e8f0' } }}>
                         <Refresh sx={{ color: '#64748b' }} />
                     </IconButton>
                 </Tooltip>

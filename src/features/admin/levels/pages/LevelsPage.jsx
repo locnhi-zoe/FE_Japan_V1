@@ -116,8 +116,8 @@ export default function LevelsPage() {
                         sx={{
                             textTransform: 'none',
                             fontWeight: 600,
-                            borderRadius: '8px',
-                            boxShadow: 'none',
+                            borderRadius: '9999px',
+                            boxShadow: '0 4px 14px 0 rgba(99, 102, 241, 0.39)',
                             px: 3,
                             py: 1,
                             background: 'linear-gradient(135deg,#3b82f6,#6366f1)',

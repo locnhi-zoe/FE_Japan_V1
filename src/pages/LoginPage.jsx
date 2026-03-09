@@ -27,9 +27,14 @@ export default function LoginPage() {
     const [error, setError] = useState('');
 
     React.useEffect(() => {
-        const token = sessionStorage.getItem("adminToken");
-        if (token) {
+        const adminToken = sessionStorage.getItem("adminToken");
+        if (adminToken) {
             navigate("/admin/dashboard");
+        } else {
+            const learnerToken = sessionStorage.getItem("learnerToken");
+            if (learnerToken) {
+                navigate("/learner/home");
+            }
         }
     }, [navigate]);
 
@@ -64,9 +69,9 @@ export default function LoginPage() {
             if (activeTab === 'learner') {
                 const response = await loginLearner(payload);
                 if (response.data.success) {
-                    localStorage.setItem("token", response.data.data.accessToken);
+                    sessionStorage.setItem("learnerToken", response.data.data.accessToken);
                     localStorage.setItem("user", JSON.stringify(response.data.data));
-                    navigate("/dashboard");
+                    navigate("/learner/home");
                 }
             } else {
                 const res = await adminLogin(payload);

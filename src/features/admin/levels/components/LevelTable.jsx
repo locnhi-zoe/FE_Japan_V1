@@ -16,9 +16,9 @@ import { Edit, Delete } from '@mui/icons-material';
 
 export default function LevelTable({ data, onEdit, onDelete }) {
     return (
-        <TableContainer component={Paper} elevation={0} className="bg-white rounded-[12px] overflow-hidden" sx={{ border: '1px solid #e5e7eb', boxShadow: '0 4px 12px rgba(0,0,0,0.06)' }}>
+        <TableContainer component={Paper} elevation={0} className="bg-white rounded-[24px] overflow-hidden" sx={{ boxShadow: '0 10px 40px -10px rgba(0,0,0,0.08)' }}>
             <Table sx={{ minWidth: 650 }}>
-                <TableHead sx={{ backgroundColor: '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
+                <TableHead sx={{ backgroundColor: '#f8fafc' }}>
                     <TableRow>
                         <TableCell sx={{ fontWeight: 600, color: '#475569' }}>Level</TableCell>
                         <TableCell sx={{ fontWeight: 600, color: '#475569' }}>Description</TableCell>

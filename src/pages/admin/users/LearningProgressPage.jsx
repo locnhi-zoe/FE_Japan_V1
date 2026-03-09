@@ -49,8 +49,8 @@ export default function LearningProgressPage() {
                         sx={{
                             textTransform: 'none',
                             fontWeight: 600,
-                            borderRadius: '8px',
-                            boxShadow: 'none',
+                            borderRadius: '9999px',
+                            boxShadow: '0 4px 14px 0 rgba(99, 102, 241, 0.39)',
                             px: 3,
                             py: 1,
                             background: 'linear-gradient(135deg,#3b82f6,#6366f1)',
@@ -75,16 +75,16 @@ export default function LearningProgressPage() {
                                         <Search sx={{ color: '#64748b' }} />
                                     </InputAdornment>
                                 ),
-                                sx: { borderRadius: '999px', backgroundColor: '#f8fafc', '& fieldset': { borderColor: '#e5e7eb', borderRadius: '999px' } }
+                                sx: { borderRadius: '999px', backgroundColor: '#f0f4f8', '& fieldset': { border: 'none' } }
                             }}
                         />
 
-                        <FormControl size="small" sx={{ minWidth: 170, backgroundColor: '#f8fafc', borderRadius: '999px' }}>
+                        <FormControl size="small" sx={{ minWidth: 170, backgroundColor: '#f0f4f8', borderRadius: '999px' }}>
                             <Select
                                 displayEmpty
                                 value={filterLevel}
                                 onChange={(e) => setFilterLevel(e.target.value)}
-                                sx={{ borderRadius: '999px', '& fieldset': { borderColor: '#e5e7eb', borderRadius: '999px' } }}
+                                sx={{ borderRadius: '999px', '& fieldset': { border: 'none' } }}
                                 IconComponent={FilterList}
                             >
                                 <MenuItem value=""><em>All Levels</em></MenuItem>
@@ -99,7 +99,7 @@ export default function LearningProgressPage() {
 
                     <div className="flex shrink-0">
                         <Tooltip title="Refresh">
-                            <IconButton sx={{ bgcolor: '#f8fafc', border: '1px solid #e5e7eb', borderRadius: '999px' }}>
+                            <IconButton sx={{ bgcolor: '#f0f4f8', borderRadius: '999px', '&:hover': { bgcolor: '#e2e8f0' } }}>
                                 <Refresh sx={{ color: '#64748b' }} />
                             </IconButton>
                         </Tooltip>
@@ -109,9 +109,9 @@ export default function LearningProgressPage() {
 
             {/* Main Content Area / Data Table */}
             <div className="flex flex-col">
-                <TableContainer component={Paper} elevation={0} className="bg-white rounded-[12px] overflow-hidden mb-6" sx={{ border: '1px solid #e5e7eb', boxShadow: '0 4px 12px rgba(0,0,0,0.06)' }}>
+                <TableContainer component={Paper} elevation={0} className="bg-white rounded-[24px] overflow-hidden mb-6" sx={{ boxShadow: '0 10px 40px -10px rgba(0,0,0,0.08)' }}>
                     <Table sx={{ minWidth: 650 }}>
-                        <TableHead sx={{ backgroundColor: '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
+                        <TableHead sx={{ backgroundColor: '#f8fafc' }}>
                             <TableRow>
                                 <TableCell sx={{ fontWeight: 600, color: '#475569' }}>Student Name</TableCell>
                                 <TableCell sx={{ fontWeight: 600, color: '#475569' }} align="center">Level</TableCell>

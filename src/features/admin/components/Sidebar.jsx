@@ -10,6 +10,7 @@ import {
     Box
 } from '@mui/material';
 import {
+    HeadsetMic,
     Dashboard,
     ExpandLess,
     ExpandMore,
@@ -37,42 +38,77 @@ export default function Sidebar() {
     };
 
     const getItemStyle = (path) => ({
-        borderRadius: '8px',
+        borderRadius: '12px',
         py: 0.5,
-        mb: path === '/admin/dashboard' ? 2 : 0.5,
-        backgroundColor: isActive(path) ? '#2563eb' : 'transparent',
-        transition: 'background-color 0.2s',
+        mb: path === '/admin/dashboard' ? 2 : 1,
+        background: isActive(path) ? 'linear-gradient(90deg, #60a5fa, #3b82f6)' : 'transparent',
+        color: isActive(path) ? '#ffffff' : '#1e293b',
+        transition: 'all 0.2s ease',
+        '& .MuiTypography-root': {
+            fontWeight: 600,
+            letterSpacing: '0.2px',
+            color: 'inherit'
+        },
+        '& .MuiListItemIcon-root': {
+            minWidth: 40,
+            color: isActive(path) ? '#ffffff' : '#334155',
+            transition: 'all 0.2s ease',
+        },
         '&:hover': {
-            backgroundColor: isActive(path) ? '#2563eb' : '#1f2937'
+            background: isActive(path) ? 'linear-gradient(90deg, #60a5fa, #3b82f6)' : 'rgba(0,0,0,0.04)',
+            color: isActive(path) ? '#ffffff' : '#0f172a',
+            '& .MuiListItemIcon-root': {
+                color: isActive(path) ? '#ffffff' : '#2563eb'
+            }
         }
     });
 
-    const getIconStyle = (path) => ({
-        minWidth: 40,
-        color: isActive(path) ? '#ffffff' : 'inherit'
+    const getGroupItemStyle = () => ({
+        borderRadius: '12px',
+        color: '#1e293b',
+        transition: 'all 0.2s ease',
+        '& .MuiTypography-root': {
+            fontWeight: 600,
+            letterSpacing: '0.2px',
+            color: 'inherit'
+        },
+        '& .MuiListItemIcon-root': {
+            minWidth: 40,
+            color: '#334155',
+            transition: 'all 0.2s ease',
+        },
+        '&:hover': {
+            background: 'rgba(0,0,0,0.04)',
+            color: '#0f172a',
+            '& .MuiListItemIcon-root': {
+                color: '#2563eb'
+            }
+        }
     });
 
-    const getTextStyle = (path) => (
-        isActive(path) ? "text-white font-semibold" : ""
-    );
+    const getIconStyle = (path) => ({});
+
+    const getTextStyle = (path) => "";
 
     return (
-        <div className="w-[280px] h-screen bg-[#111827] text-slate-300 flex flex-col flex-shrink-0 sticky top-0 overflow-y-auto">
+        <div className="w-[280px] h-screen text-slate-800 flex flex-col flex-shrink-0 sticky top-0 overflow-y-auto" style={{ background: 'linear-gradient(180deg, #eff6ff 0%, #fdf2f8 100%)' }}>
             {/* Brand / Logo Area */}
-            <div className="h-20 flex items-center px-6 border-b border-white/10 shrink-0">
-                <School className="text-blue-500 mr-3" fontSize="large" />
+            <div className="h-20 flex items-center px-6 border-b border-black/5 shrink-0">
+                <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3 shadow-inner shrink-0">
+                    <HeadsetMic className="text-blue-600" fontSize="small" />
+                </div>
                 <Box>
-                    <Typography variant="subtitle1" fontWeight="bold" className="text-white leading-tight">
+                    <Typography variant="subtitle1" fontWeight="bold" className="text-slate-900 leading-tight">
                         NIHONGO
                     </Typography>
-                    <Typography variant="caption" className="text-slate-500">
+                    <Typography variant="caption" className="text-slate-600 font-medium">
                         Hệ thống quản trị
                     </Typography>
                 </Box>
             </div>
 
             {/* Navigation Menu */}
-            <List component="nav" className="flex-1 px-4 py-4 space-y-1">
+            <List component="nav" className="flex-1 px-4 py-4 space-y-2">
 
                 {/* Dashboard Active Item */}
                 <ListItemButton
@@ -84,13 +120,13 @@ export default function Sidebar() {
                 </ListItemButton>
 
                 {/* Content Management Group */}
-                <ListItemButton onClick={() => setOpenContent(!openContent)} sx={{ borderRadius: '8px', mt: 2, transition: 'background-color 0.2s', '&:hover': { backgroundColor: '#1f2937' } }}>
-                    <ListItemIcon sx={{ minWidth: 40, color: 'inherit' }}><LibraryBooks fontSize="small" /></ListItemIcon>
-                    <ListItemText primary={<Typography variant="body2" fontWeight="500">Content</Typography>} />
+                <ListItemButton onClick={() => setOpenContent(!openContent)} sx={{ ...getGroupItemStyle(), mt: 2 }}>
+                    <ListItemIcon><LibraryBooks fontSize="small" /></ListItemIcon>
+                    <ListItemText primary={<Typography variant="body2">Content</Typography>} />
                     {openContent ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
                 </ListItemButton>
                 <Collapse in={openContent} timeout="auto" unmountOnExit>
-                    <List component="div" disablePadding className="pl-4 space-y-1 mt-1">
+                    <List component="div" disablePadding className="pl-4 space-y-2 mt-2">
                         <ListItemButton onClick={() => navigate('/admin/levels')} sx={getItemStyle('/admin/levels')}>
                             <ListItemIcon sx={getIconStyle('/admin/levels')}><School fontSize="small" /></ListItemIcon>
                             <ListItemText primary={<Typography variant="body2" className={`text-sm ${getTextStyle('/admin/levels')}`}>Levels</Typography>} />
@@ -115,13 +151,13 @@ export default function Sidebar() {
                 </Collapse>
 
                 {/* User Management Group */}
-                <ListItemButton onClick={() => setOpenUsers(!openUsers)} sx={{ borderRadius: '8px', mt: 1, transition: 'background-color 0.2s', '&:hover': { backgroundColor: '#1f2937' } }}>
-                    <ListItemIcon sx={{ minWidth: 40, color: 'inherit' }}><PeopleAlt fontSize="small" /></ListItemIcon>
-                    <ListItemText primary={<Typography variant="body2" fontWeight="500">Users</Typography>} />
+                <ListItemButton onClick={() => setOpenUsers(!openUsers)} sx={{ ...getGroupItemStyle(), mt: 2 }}>
+                    <ListItemIcon><PeopleAlt fontSize="small" /></ListItemIcon>
+                    <ListItemText primary={<Typography variant="body2">Users</Typography>} />
                     {openUsers ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
                 </ListItemButton>
                 <Collapse in={openUsers} timeout="auto" unmountOnExit>
-                    <List component="div" disablePadding className="pl-4 space-y-1 mt-1">
+                    <List component="div" disablePadding className="pl-4 space-y-2 mt-2">
                         <ListItemButton onClick={() => navigate('/admin/students')} sx={getItemStyle('/admin/students')}>
                             <ListItemIcon sx={getIconStyle('/admin/students')}><PersonOutline fontSize="small" /></ListItemIcon>
                             <ListItemText primary={<Typography variant="body2" className={`text-sm ${getTextStyle('/admin/students')}`}>Students</Typography>} />

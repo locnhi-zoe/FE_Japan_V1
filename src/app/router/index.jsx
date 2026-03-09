@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import LoginPage from '@/pages/LoginPage';
 import RegisterPage from '@/pages/RegisterPage';
+import HomePage from '@/pages/HomePage';
 import AdminDashboardPage from '@/features/admin/pages/AdminDashboardPage';
 import AdminLayout from '@/layouts/AdminLayout';
 import LevelsPage from '@/features/admin/levels/pages/LevelsPage';
@@ -12,12 +13,15 @@ import StudentsPage from '@/pages/admin/users/StudentsPage';
 import LearningProgressPage from '@/pages/admin/users/LearningProgressPage';
 import ExamResultsPage from '@/pages/admin/users/ExamResultsPage';
 import ProtectedRoute from '@/routes/ProtectedRoute';
+import LearnerLayout from '@/layouts/LearnerLayout';
+import LearnerHomePage from '@/pages/learner/LearnerHomePage';
+import LearnerProtectedRoute from '@/routes/LearnerProtectedRoute';
 
 // This is where you configure application routes
 const router = createBrowserRouter([
     {
         path: '/',
-        element: <Navigate to="/login" replace />,
+        element: <HomePage />,
     },
     {
         path: '/login',
@@ -119,6 +123,46 @@ const router = createBrowserRouter([
                     <ExamResultsPage />
                 </AdminLayout>
             </ProtectedRoute>
+        ),
+    },
+    {
+        path: '/learner/home',
+        element: (
+            <LearnerProtectedRoute>
+                <LearnerLayout>
+                    <LearnerHomePage />
+                </LearnerLayout>
+            </LearnerProtectedRoute>
+        ),
+    },
+    {
+        path: '/learner/topics',
+        element: (
+            <LearnerProtectedRoute>
+                <LearnerLayout>
+                    <div style={{ padding: '20px' }}>Topics Page (Mock)</div>
+                </LearnerLayout>
+            </LearnerProtectedRoute>
+        ),
+    },
+    {
+        path: '/learner/vocabulary',
+        element: (
+            <LearnerProtectedRoute>
+                <LearnerLayout>
+                    <div style={{ padding: '20px' }}>Vocabulary Page (Mock)</div>
+                </LearnerLayout>
+            </LearnerProtectedRoute>
+        ),
+    },
+    {
+        path: '/learner/tests',
+        element: (
+            <LearnerProtectedRoute>
+                <LearnerLayout>
+                    <div style={{ padding: '20px' }}>Tests Page (Mock)</div>
+                </LearnerLayout>
+            </LearnerProtectedRoute>
         ),
     },
     {
